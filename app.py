@@ -37,7 +37,7 @@ def create_app(config_object=Config):
     def home():
         return jsonify({
             "message": "Task Manager API",
-            "version": "1.0",
+            "version": "1.1",
             "endpoints": {
                 "auth": ["/api/register", "/api/login", "/api/refresh"],
                 "tasks": ["/api/tasks"],
