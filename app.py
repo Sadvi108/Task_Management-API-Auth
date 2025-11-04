@@ -1,13 +1,17 @@
-from flask import Flask, jsonify
+from flask import Flask, jsonify, request
 from config import Config
 from extensions import db, bcrypt, jwt, migrate
 from routes.auth import auth_bp
 from routes.tasks import tasks_bp
 from routes.categories import categories_bp
+from logger import setup_logger
 
 def create_app(config_object=Config):
     app = Flask(__name__)
     app.config.from_object(config_object)
+
+    # Initialize logger
+    logger = setup_logger()
 
     # Initialize extensions
     db.init_app(app)
@@ -40,6 +44,11 @@ def create_app(config_object=Config):
                 "categories": ["/api/categories"]
             }
         }), 200
+
+    @app.route("/api/welcome", methods=["GET"])
+    def welcome():
+        logger.info(f"Request received: {request.method} {request.path}")
+        return jsonify({"message": "Welcome to the Task Manager API!"}), 200
 
     # Generic error handlers (friendly JSON)
     @app.errorhandler(400)
